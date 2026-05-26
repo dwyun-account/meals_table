@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f2744">
+  <title>오늘의 급식</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <p class="app-label"><i class="bi bi-egg-fried"></i> 급식 알리미</p>
+      <h1 class="app-title">오늘의 급식</h1>
+      <p class="app-date" id="displayDate">—</p>
+      <p class="app-school" id="schoolName">구미고등학교</p>
+    </header>
+
+    <section class="panel">
+      <label class="form-label" for="datePicker">날짜 선택</label>
+      <div class="date-row">
+        <input type="date" class="form-control" id="datePicker">
+        <button type="button" class="btn btn-navy-outline" id="todayBtn">오늘</button>
+      </div>
+    </section>
+
+    <section class="panel panel-meals">
+      <div class="panel-head">
+        <h2 class="panel-title" id="menuTitle">메뉴</h2>
+        <button type="button" class="btn-refresh" id="refreshBtn" aria-label="새로고침">
+          <i class="bi bi-arrow-clockwise"></i>
+        </button>
+      </div>
+
+      <div id="loading" class="state-box">
+        <div class="spinner-border spinner-border-sm text-light" role="status"></div>
+        <span>불러오는 중...</span>
+      </div>
+
+      <div id="error" class="state-box state-error" hidden>
+        <i class="bi bi-exclamation-circle"></i>
+        <span id="errorText"></span>
+      </div>
+
+      <div id="meals" class="meal-list" hidden></div>
+    </section>
+
+    <footer class="app-footer">
+      <a href="https://open.neis.go.kr/hub/mealServiceDietInfo?ATPT_OFCDC_SC_CODE=R10&SD_SCHUL_CODE=8750084" target="_blank" rel="noopener">NEIS Open API</a>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
